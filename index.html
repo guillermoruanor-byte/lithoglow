@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LithoGlow • 3D-Printed Lithophanes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        :root {
+            --primary: #3b82f6;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .litho-card {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                       box-shadow 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .litho-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -12px rgb(0 0 0 / 0.1), 
+                       0 10px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .litho-image {
+            background: linear-gradient(145deg, #f8fafc, #e0e7ff);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .litho-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                transparent 20%,
+                rgba(15, 23, 42, 0.03) 80%
+            );
+        }
+
+        .nav-active {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+
+        .section-header {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #3b82f6, #60a5fa);
+            border-radius: 3px;
+        }
+
+        .mascot-badge {
+            background: linear-gradient(90deg, #3b82f6, #2563eb);
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 10px;
+            border-radius: 9999px;
+            font-weight: 600;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .option-tab {
+            transition: all 0.2s ease;
+        }
+
+        .option-tab.active {
+            background-color: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        .litho-glow {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-11 h-11 bg-blue-600 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-lightbulb text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-3xl tracking-tighter">LithoGlow</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#products" class="hover:text-blue-600 transition-colors">Shop</a>
+                    <a href="#how" class="hover:text-blue-600 transition-colors">How it Works</a>
+                    <a href="#stories" class="hover:text-blue-600 transition-colors">Stories</a>
+                    <a href="#custom" class="hover:text-blue-600 transition-colors">Custom Orders</a>
+                </div>
+
+                <div class="flex items-center gap-x-4">
+                    <button onclick="showCart()" 
+                            class="flex items-center gap-x-2 px-4 py-2.5 text-sm font-semibold border border-slate-300 hover:bg-slate-100 rounded-2xl transition-colors">
+                        <i class="fa-solid fa-shopping-cart"></i>
+                        <span class="hidden sm:inline">Cart</span>
+                    </button>
+                    
+                    <button onclick="showContactModal()"
+                            class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 transition-all text-white font-semibold text-sm rounded-2xl flex items-center gap-x-2">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span class="hidden sm:inline">Contact</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white">
+        <div class="max-w-7xl mx-auto px-6 pt-16 pb-20 md:pt-20 md:pb-24">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full mb-6">
+                        <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                        <span class="text-sm font-medium">Now accepting 2026 orders</span>
+                    </div>
+                    
+                    <h1 class="text-6xl md:text-7xl font-bold leading-none tracking-tighter mb-6">
+                        Illuminate<br>
+                        <span class="bg-gradient-to-r from-blue-400 to-indigo-300 bg-clip-text text-transparent">memories.</span>
+                    </h1>
+                    
+                    <p class="max-w-md text-xl text-slate-300 mb-8">
+                        Beautiful 3D-printed lithophanes featuring your favorite mascots and cherished family moments.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-3">
+                        <a href="#products" 
+                           class="px-8 py-4 bg-white text-slate-900 hover:bg-slate-100 font-semibold rounded-3xl flex items-center gap-x-3 transition-all text-lg">
+                            <span>Browse Collection</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        
+                        <button onclick="showUploadModal()"
+                                class="px-8 py-4 bg-white/10 hover:bg-white/20 transition-all border border-white/30 text-white font-semibold rounded-3xl flex items-center gap-x-3">
+                            <span>Start Custom Order</span>
+                        </button>
+                    </div>
+                    
+                    <div class="mt-8 flex items-center gap-x-6 text-sm">
+                        <div class="flex -space-x-2">
+                            <div class="w-8 h-8 bg-slate-300 rounded-full border-2 border-white overflow-hidden"><img src="https://picsum.photos/id/1005/32/32" class="w-full h-full object-cover"></div>
+                            <div class="w-8 h-8 bg-slate-300 rounded-full border-2 border-white overflow-hidden"><img src="https://picsum.photos/id/1011/32/32" class="w-full h-full object-cover"></div>
+                            <div class="w-8 h-8 bg-slate-300 rounded-full border-2 border-white overflow-hidden"><img src="https://picsum.photos/id/106/32/32" class="w-full h-full object-cover"></div>
+                        </div>
+                        <div class="text-slate-400 text-sm">
+                            <span class="font-semibold text-white">4,872</span> happy families
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative hidden md:block">
+                    <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-3 shadow-2xl">
+                        <img src="https://picsum.photos/id/1015/600/700" 
+                             class="rounded-2xl shadow-xl w-full aspect-[4/3] object-cover" 
+                             alt="Beautiful lithophane lamp glowing with family photo">
+                        <div class="absolute bottom-8 right-8 bg-white text-slate-900 px-4 py-2 rounded-2xl text-sm font-semibold flex items-center gap-x-2 shadow-xl">
+                            <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                            <span>Real photo → 3D lithophane</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trust Bar -->
+    <div class="max-w-7xl mx-auto px-6 py-8 border-b border-slate-100">
+        <div class="flex flex-wrap justify-center md:justify-between items-center gap-x-8 gap-y-4 text-sm text-slate-500">
+            <div class="flex items-center gap-x-2">
+                <i class="fa-solid fa-shield-halved text-emerald-500"></i>
+                <span>Handcrafted in the USA</span>
+            </div>
+            <div class="flex items-center gap-x-2">
+                <i class="fa-solid fa-truck-fast"></i>
+                <span>Free shipping on orders \$75+</span>
+            </div>
+            <div class="flex items-center gap-x-2">
+                <i class="fa-solid fa-sync"></i>
+                <span>30-day money-back guarantee</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <div id="products" class="max-w-7xl mx-auto px-6 py-16">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-10">
+            <div>
+                <div class="flex items-center gap-x-3 mb-2">
+                    <span class="mascot-badge">NEW FOR 2026</span>
+                </div>
+                <h2 class="section-header text-5xl font-bold tracking-tight">Our Collection</h2>
+            </div>
+            
+            <!-- Filter Tabs -->
+            <div class="flex gap-2 mt-4 md:mt-0 bg-white p-1 rounded-3xl border border-slate-100 shadow-sm">
+                <button onclick="filterProducts('all')" class="option-tab active px-5 py-2 text-sm font-medium rounded-3xl px-6" id="filter-all">
+                    All
+                </button>
+                <button onclick="filterProducts('mascot')" class="option-tab px-5 py-2 text-sm font-medium rounded-3xl px-6 hover:bg-slate-100" id="filter-mascot">
+                    Mascots
+                </button>
+                <button onclick="filterProducts('family')" class="option-tab px-5 py-2 text-sm font-medium rounded-3xl px-6 hover:bg-slate-100" id="filter-family">
+                    Family Memories
+                </button>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="product-grid">
+            
+            <!-- Product 1: Mascot - Golden Retriever -->
+            <div class="litho-card bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm" data-category="mascot">
+                <div class="litho-image aspect-[4/3]">
+                    <img src="https://picsum.photos/id/1005/600/450" 
+                         class="w-full h-full object-cover" alt="3D printed lithophane of a golden retriever mascot">
+                    
+                    <!-- Lamp preview overlay -->
+                    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 text-xs font-semibold rounded-full flex items-center gap-x-1.5 shadow">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                        <span class="text-xs">Lamp version available</span>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-semibold text-xl">Golden Retriever Mascot</h3>
+                            <p class="text-emerald-600 text-sm">Team spirit • Sports fan favorite</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-3xl">\$68</div>
+                            <div class="text-xs text-slate-400">Base price</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2 mb-5">
+                        <div class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-medium rounded-full">3 sizes</div>
+                        <div class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-medium rounded-full">LED compatible</div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="addToCart('Golden Retriever Mascot', 68, 'mascot')" 
+                                class="flex-1 py-3 bg-blue-600 hover:bg-blue-700 transition-colors text-white rounded-2xl font-semibold text-sm flex items-center justify-center gap-x-2">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                        
+                        <button onclick="quickView('Golden Retriever Mascot', 68, 'mascot', 'https://picsum.photos/id/1005/600/450')"
+                                class="px-5 py-3 border border-slate-300 hover:bg-slate-100 rounded-2xl text-sm font-medium transition-colors">
+                            Quick view
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 2: Family Memory -->
+            <div class="litho-card bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm" data-category="family">
+                <div class="litho-image aspect-[4/3]">
+                    <img src="https://picsum.photos/id/1011/600/450" 
+                         class="w-full h-full object-cover" alt="3D lithophane of a happy family on vacation">
+                    
+                    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 text-xs font-semibold rounded-full flex items-center gap-x-1.5 shadow">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                        <span class="text-xs">Lamp version available</span>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-semibold text-xl">Family at the Beach</h3>
+                            <p class="text-emerald-600 text-sm">Summer 2024 • Your photo</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-3xl">\$75</div>
+                            <div class="text-xs text-slate-400">Custom photo</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2 mb-5">
+                        <div class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-medium rounded-full">Custom upload</div>
+                        <div class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-medium rounded-full">Multiple sizes</div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="addToCart('Family at the Beach (Custom)', 75, 'family')" 
+                                class="flex-1 py-3 bg-blue-600 hover:bg-blue-700 transition-colors text-white rounded-2xl font-semibold text-sm flex items-center justify-center gap-x-2">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>Start Custom</span>
+                        </button>
+                        
+                        <button onclick="quickView('Family at the Beach (Custom)', 75, 'family', 'https://picsum.photos/id/1011/600/450')"
+                                class="px-5 py-3 border border-slate-300 hover:bg-slate-100 rounded-2xl text-sm font-medium transition-colors">
+                            Quick view
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 3: Mascot - Eagle -->
+            <div class="litho-card bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm" data-category="mascot">
+                <div class="litho-image aspect-[4/3]">
+                    <img src="https://picsum.photos/id/106/600/450" 
+                         class="w-full h-full object-cover" alt="Detailed 3D lithophane of an eagle mascot">
+                    
+                    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 text-xs font-semibold rounded-full flex items-center gap-x-1.5 shadow">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                        <span class="text-xs">Lamp version available</span>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-semibold text-xl">Majestic Eagle Mascot</h3>
+                            <p class="text-emerald-600 text-sm">Patriotic • School spirit</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-3xl">\$72</div>
+                            <div class="text-xs text-slate-400">Base price</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2 mb-5">
+                        <div class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-medium rounded-full">3 sizes</div>
+                        <div class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-medium rounded-full">LED compatible</div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="addToCart('Majestic Eagle Mascot', 72, 'mascot')" 
+                                class="flex-1 py-3 bg-blue-600 hover:bg-blue-700 transition-colors text-white rounded-2xl font-semibold text-sm flex items-center justify-center gap-x-2">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                        
+                        <button onclick="quickView('Majestic Eagle Mascot', 72, 'mascot', 'https://picsum.photos/id/106/600/450')"
+                                class="px-5 py-3 border border-slate-300 hover:bg-slate-100 rounded-2xl text-sm font-medium transition-colors">
+                            Quick view
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 4: Family Memory - Wedding -->
+            <div class="litho-card bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm" data-category="family">
+                <div class="litho-image aspect-[4/3]">
+                    <img src="https://picsum.photos/id/1009/600/450" 
+                         class="w-full h-full object-cover" alt="Elegant 3D lithophane of a family wedding photo">
+                    
+                    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 text-xs font-semibold rounded-full flex items-center gap-x-1.5 shadow">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                        <span class="text-xs">Lamp version available</span>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-semibold text-xl">Wedding Day Memory</h3>
+                            <p class="text-emerald-600 text-sm">Special moments preserved</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-3xl">\$85</div>
+                            <div class="text-xs text-slate-400">Custom photo</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2 mb-5">
+                        <div class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-medium rounded-full">Custom upload</div>
+                        <div class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-medium rounded-full">Premium quality</div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="addToCart('Wedding Day Memory (Custom)', 85, 'family')" 
+                                class="flex-1 py-3 bg-blue-600 hover:bg-blue-700 transition-colors text-white rounded-2xl font-semibold text-sm flex items-center justify-center gap-x-2">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>Start Custom</span>
+                        </button>
+                        
+                        <button onclick="quickView('Wedding Day Memory (Custom)', 85, 'family', 'https://picsum.photos/id/1009/600/450')"
+                                class="px-5 py-3 border border-slate-300 hover:bg-slate-100 rounded-2xl text-sm font-medium transition-colors">
+                            Quick view
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Two Product Types Section -->
+    <div class="bg-white border-t border-b border-slate-100 py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="text-blue-600 font-semibold">CHOOSE YOUR STYLE</span>
+                <h2 class="text-4xl font-bold tracking-tight mt-1">Two Ways to Display</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                
+                <!-- Lamp Version -->
+                <div class="border border-slate-200 bg-white rounded-3xl p-8 hover:border-blue-200 transition-all group">
+                    <div class="flex items-center gap-x-4 mb-6">
+                        <div class="w-14 h-14 bg-gradient-to-br from-amber-500 to-yellow-600 flex-shrink-0 rounded-2xl flex items-center justify-center text-white">
+                            <i class="fa-solid fa-lightbulb fa-2x"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-3xl">Lithophane Lamp</h3>
+                            <p class="text-amber-600 font-semibold">Ready-to-use lamp</p>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-3 text-slate-600 mb-8">
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> Integrated warm LED lighting</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> Beautiful wooden or acrylic base</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> Touch dimmer control</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> USB-C charging cable included</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> Comes in 3 elegant finishes</li>
+                    </ul>
+                    
+                    <div class="flex items-baseline mb-2">
+                        <span class="text-4xl font-bold">\$118</span>
+                        <span class="ml-2 text-sm text-slate-500">starting price</span>
+                    </div>
+                    
+                    <button onclick="showLampOptions()" 
+                            class="w-full mt-2 py-4 text-white font-semibold bg-gradient-to-r from-amber-500 to-yellow-600 hover:brightness-105 transition-all rounded-2xl">
+                        Choose Lamp Base &amp; Color
+                    </button>
+                </div>
+                
+                <!-- Frame / Insert Version -->
+                <div class="border border-slate-200 bg-white rounded-3xl p-8 hover:border-blue-200 transition-all group">
+                    <div class="flex items-center gap-x-4 mb-6">
+                        <div class="w-14 h-14 bg-gradient-to-br from-blue-600 to-indigo-600 flex-shrink-0 rounded-2xl flex items-center justify-center text-white">
+                            <i class="fa-solid fa-image fa-2x"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-3xl">Lithophane Frame</h3>
+                            <p class="text-blue-600 font-semibold">Perfect for your own light</p>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-3 text-slate-600 mb-8">
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> Beautiful wooden or acrylic frame</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> Built-in rear lamp opening</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> Wall mount or tabletop ready</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> Choose size &amp; finish</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> Perfect for your lamp or LED panel</li>
+                    </ul>
+                    
+                    <div class="flex items-baseline mb-2">
+                        <span class="text-4xl font-bold">\$58</span>
+                        <span class="ml-2 text-sm text-slate-500">starting price</span>
+                    </div>
+                    
+                    <button onclick="showFrameOptions()" 
+                            class="w-full mt-2 py-4 text-white font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:brightness-105 transition-all rounded-2xl">
+                        Choose Frame Style
+                    </button>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div id="how" class="max-w-7xl mx-auto px-6 py-16">
+        <div class="text-center mb-12">
+            <h2 class="section-header text-5xl font-bold tracking-tight">How It Works</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-4 gap-6 max-w-6xl mx-auto">
+            <div class="text-center p-5">
+                <div class="mx-auto w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4">
+                    <span class="font-bold text-2xl">1</span>
+                </div>
+                <h4 class="font-semibold mb-2">Choose Your Design</h4>
+                <p class="text-sm text-slate-600">Pick from our mascot collection or upload your own family photo.</p>
+            </div>
+            
+            <div class="text-center p-5">
+                <div class="mx-auto w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4">
+                    <span class="font-bold text-2xl">2</span>
+                </div>
+                <h4 class="font-semibold mb-2">Select Size &amp; Style</h4>
+                <p class="text-sm text-slate-600">Choose lamp or frame version and the perfect size for your space.</p>
+            </div>
+            
+            <div class="text-center p-5">
+                <div class="mx-auto w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4">
+                    <span class="font-bold text-2xl">3</span>
+                </div>
+                <h4 class="font-semibold mb-2">3D Printing &amp; Finishing</h4>
+                <p class="text-sm text-slate-600">We print on our high-quality printers using premium filament, then hand-finish every piece.</p>
+            </div>
+            
+            <div class="text-center p-5">
+                <div class="mx-auto w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4">
+                    <span class="font-bold text-2xl">4</span>
+                </div>
+                <h4 class="font-semibold mb-2">Shipped to You</h4>
+                <p class="text-sm text-slate-600">Your beautiful lithophane arrives ready to display. Usually ships in 5–8 business days.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Stories -->
+    <div id="stories" class="bg-slate-900 py-16 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-10">
+                <div>
+                    <span class="uppercase tracking-[2px] text-xs font-bold text-blue-400">REAL STORIES</span>
+                    <h2 class="text-4xl font-bold tracking-tight">Made with love</h2>
+                </div>
+                <a href="#" class="text-sm flex items-center gap-x-1 text-blue-300 hover:text-blue-200 mt-2 md:mt-0">Read all stories <i class="fa-solid fa-arrow-right-long ml-2"></i></a>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white/5 rounded-3xl p-6 border border-white/10">
+                    <div class="flex items-center gap-x-4 mb-5">
+                        <img src="https://picsum.photos/id/1005/48/48" class="w-12 h-12 rounded-full object-cover" alt="">
+                        <div>
+                            <div class="font-semibold">The Henderson Family</div>
+                            <div class="text-sm text-slate-400">Denver, CO • 2024</div>
+                        </div>
+                    </div>
+                    <p class="italic text-slate-300">"Our golden retriever lithophane lamp is the centerpiece of our living room. My kids love turning it on every evening. Such a special way to remember our sweet pup."</p>
+                </div>
+                
+                <div class="bg-white/5 rounded-3xl p-6 border border-white/10">
+                    <div class="flex items-center gap-x-4 mb-5">
+                        <img src="https://picsum.photos/id/1011/48/48" class="w-12 h-12 rounded-full object-cover" alt="">
+                        <div>
+                            <div class="font-semibold">Sarah &amp; Michael Chen</div>
+                            <div class="text-sm text-slate-400">Seattle, WA • 2025</div>
+                        </div>
+                    </div>
+                    <p class="italic text-slate-300">"We gave the wedding lithophane to my parents for their anniversary. They cried when they saw it. One of the most thoughtful gifts we’ve ever given."</p>
+                </div>
+                
+                <div class="bg-white/5 rounded-3xl p-6 border border-white/10">
+                    <div class="flex items-center gap-x-4 mb-5">
+                        <img src="https://picsum.photos/id/106/48/48" class="w-12 h-12 rounded-full object-cover" alt="">
+                        <div>
+                            <div class="font-semibold">Coach Ramirez</div>
+                            <div class="text-sm text-slate-400">Austin, TX • 2025</div>
+                        </div>
+                    </div>
+                    <p class="italic text-slate-300">"The eagle mascot lithophane was a huge hit with the entire high school. Several parents ordered one for their home after seeing ours at the sports banquet."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer CTA -->
+    <div id="custom" class="max-w-7xl mx-auto px-6 py-20 text-center border-t border-slate-100">
+        <div class="max-w-md mx-auto">
+            <span class="text-blue-600 font-semibold">HAVE A SPECIAL IDEA?</span>
+            <h2 class="text-4xl font-bold tracking-tight mt-2">Let’s create something unforgettable together.</h2>
+            <p class="mt-4 text-slate-600">We can work from any photo or mascot reference. Just upload it and we’ll guide you through the process.</p>
+            
+            <button onclick="showUploadModal()" 
+                    class="mt-8 px-10 py-4 rounded-3xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-lg transition-all flex items-center gap-x-3 mx-auto">
+                <span>Upload Photo to Start</span>
+                <i class="fa-solid fa-upload"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div id="quickViewModal" onclick="if (event.target.id === 'quickViewModal') hideQuickView()" class="hidden fixed inset-0 bg-black/60 z-[70] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="relative">
+                <img id="modalImage" class="w-full aspect-video object-cover" alt="">
+                <button onclick="hideQuickView()" class="absolute top-4 right-4 bg-white text-slate-900 h-10 w-10 flex items-center justify-center rounded-full shadow">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="p-8">
+                <div id="modalTitle" class="text-3xl font-semibold"></div>
+                <div id="modalPrice" class="text-4xl font-bold mt-1"></div>
+                
+                <div class="mt-6">
+                    <div class="font-medium mb-3 text-sm">Available Options:</div>
+                    <div class="flex gap-2 flex-wrap">
+                        <div class="px-4 py-1 text-xs rounded-full border border-slate-300">6×8"</div>
+                        <div class="px-4 py-1 text-xs rounded-full border border-slate-300">8×10"</div>
+                        <div class="px-4 py-1 text-xs rounded-full border border-slate-300">12×16"</div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 flex gap-3">
+                    <button onclick="addCurrentToCart()" class="flex-1 py-4 bg-blue-600 text-white rounded-2xl font-bold">Add to Cart</button>
+                    <button onclick="hideQuickView()" class="flex-1 py-4 border border-slate-300 text-slate-700 rounded-2xl font-bold">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" onclick="if (event.target.id === 'cartModal') hideCart()" class="hidden fixed inset-0 bg-black/60 z-[80] flex items-start justify-end p-4">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden mt-20">
+            <div class="px-6 pt-6 pb-4 flex items-center justify-between border-b">
+                <div class="font-bold text-2xl">Your Cart</div>
+                <button onclick="hideCart()" class="text-xl text-slate-400 hover:text-red-500"><i class="fa-solid fa-times"></i></button>
+            </div>
+            
+            <div id="cartItems" class="p-6 max-h-[340px] overflow-auto text-sm"></div>
+            
+            <div class="border-t px-6 py-6">
+                <div class="flex justify-between items-baseline mb-6">
+                    <div class="font-semibold">Total</div>
+                    <div id="cartTotal" class="font-bold text-4xl"></div>
+                </div>
+                
+                <button onclick="checkout()" class="w-full py-4 text-white bg-emerald-600 hover:bg-emerald-700 transition-colors font-bold rounded-3xl">Proceed to Checkout</button>
+                
+                <div class="text-center mt-4 text-xs text-slate-400">Secure checkout • Free shipping over \$75</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#3b82f6');
+        }
+        
+        let cart = [];
+        
+        function filterProducts(category) {
+            const allButtons = document.querySelectorAll('[id^="filter-"]');
+            allButtons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById('filter-' + category).classList.add('active');
+            
+            const cards = document.querySelectorAll('#product-grid .litho-card');
+            
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.style.display = 'block';
+                } else {
+                    if (card.dataset.category === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+        }
+        
+        function addToCart(name, price, category) {
+            cart.push({id: Date.now(), name: name, price: price, category: category});
+            showCartNotification(name);
+            updateCartCount();
+        }
+        
+        function addCurrentToCart() {
+            const modal = document.getElementById('quickViewModal');
+            const name = modal.dataset.name;
+            const price = parseInt(modal.dataset.price);
+            const category = modal.dataset.category;
+            
+            addToCart(name, price, category);
+            hideQuickView();
+        }
+        
+        function quickView(name, price, category, imageUrl) {
+            const modal = document.getElementById('quickViewModal');
+            modal.dataset.name = name;
+            modal.dataset.price = price;
+            modal.dataset.category = category;
+            
+            document.getElementById('modalImage').src = imageUrl;
+            document.getElementById('modalTitle').innerHTML = name;
+            document.getElementById('modalPrice').innerHTML = '$' + price;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function hideQuickView() {
+            const modal = document.getElementById('quickViewModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+        
+        function showCart() {
+            const modal = document.getElementById('cartModal');
+            const container = document.getElementById('cartItems');
+            container.innerHTML = '';
+            
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-slate-500">Your cart is empty.</div>`;
+                document.getElementById('cartTotal').innerHTML = '\$0';
+            } else {
+                let total = 0;
+                
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    
+                    const itemHTML = `
+                        <div class="flex justify-between py-3 border-b">
+                            <div>
+                                <div class="font-medium">${item.name}</div>
+                                <div class="text-xs text-slate-400">${item.category}</div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="font-bold">$${item.price}</div>
+                                <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-600"><i class="fa-solid fa-trash text-sm"></i></button>
+                            </div>
+                        </div>
+                    `;
+                    container.innerHTML += itemHTML;
+                });
+                
+                document.getElementById('cartTotal').innerHTML = '$' + total;
+            }
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            showCart();
+            updateCartCount();
+        }
+        
+        function hideCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+        
+        function updateCartCount() {
+            // You can add a cart count badge if desired
+        }
+        
+        function showCartNotification(productName) {
+            const toast = document.createElement('div');
+            toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translate(-50%,0);z-index:9999';
+            toast.innerHTML = `
+                <div class="bg-emerald-600 shadow-xl text-white px-8 py-3.5 rounded-3xl flex items-center text-sm gap-3">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <div><span class="font-medium">${productName}</span> added to cart.</div>
+                </div>
+            `;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.transition = 'all .3s ease';
+                toast.style.opacity = '0';
+                setTimeout(() => toast.parentNode.removeChild(toast), 300);
+            }, 2200);
+        }
+        
+        function showLampOptions() {
+            alert("Lamp options modal would open here.\n\nOptions typically include:\n• Base finish: Walnut, Maple, Matte Black\n• Light color temperature: Warm 2700K / Neutral 4000K\n• Size: 6×8 / 8×10 / 12×16 inches");
+        }
+        
+        function showFrameOptions() {
+            alert("Frame options modal would open here.\n\nOptions typically include:\n• Frame material: Walnut, Maple, Clear Acrylic\n• Mounting: Tabletop stand or wall bracket\n• Size: 6×8 / 8×10 / 12×16 inches");
+        }
+        
+        function showUploadModal() {
+            const modalHTML = `
+                <div id="uploadModal" onclick="document.getElementById('uploadModal').remove()" class="fixed inset-0 bg-black/60 z-[90] flex items-center justify-center p-4">
+                    <div onclick="event.stopImmediatePropagation()" class="bg-white max-w-lg w-full rounded-3xl shadow-2xl overflow-hidden">
+                        <div class="px-8 pt-8 pb-5">
+                            <div class="flex justify-between mb-4">
+                                <div>
+                                    <div class="font-bold text-3xl">Upload Your Photo</div>
+                                    <div class="text-slate-500 mt-1">For custom family memories</div>
+                                </div>
+                                <button onclick="document.getElementById('uploadModal').remove()" class="text-3xl text-slate-300 hover:text-red-500">×</button>
+                            </div>
+                            
+                            <div class="border-2 border-dashed border-slate-300 rounded-2xl p-12 text-center cursor-pointer hover:bg-slate-50 transition-colors" onclick="simulateUpload()">
+                                <i class="fa-solid fa-cloud-upload-alt fa-3x text-slate-300"></i>
+                                <div class="mt-4 font-medium">Drag &amp; drop your photo here</div>
+                                <div class="text-sm text-slate-400">or click to browse</div>
+                            </div>
+                            
+                            <div class="text-center text-xs text-slate-400 mt-4">Supported formats: JPG, PNG • Max size: 20MB</div>
+                        </div>
+                        
+                        <div class="px-8 py-6 bg-slate-50 flex gap-3">
+                            <button onclick="document.getElementById('uploadModal').remove()" class="flex-1 py-3 border border-slate-200 font-semibold text-sm rounded-2xl">Cancel</button>
+                            <button onclick="simulateUpload()" class="flex-1 py-3 bg-blue-600 text-white font-semibold text-sm rounded-2xl">Continue with Upload</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+        
+        function simulateUpload() {
+            const modal = document.getElementById('uploadModal');
+            if (modal) modal.remove();
+            
+            setTimeout(() => {
+                const thankYou = document.createElement('div');
+                thankYou.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translate(-50%,0);z-index:9999';
+                thankYou.innerHTML = `
+                    <div class="max-w-md mx-auto bg-white border border-emerald-200 shadow-xl px-7 py-5 rounded-3xl text-center">
+                        <div class="text-emerald-600 mb-1"><i class="fa-solid fa-check-circle fa-2x"></i></div>
+                        <div class="font-semibold">Thanks! We'll reach out within 24 hours.</div>
+                        <div class="text-sm mt-1 text-slate-600">Our design team will prepare a custom quote and preview.</div>
+                    </div>
+                `;
+                document.body.appendChild(thankYou);
+                
+                setTimeout(() => {
+                    thankYou.style.transition = 'all .3s ease';
+                    thankYou.style.opacity = '0';
+                    setTimeout(() => thankYou.parentNode.removeChild(thankYou), 250);
+                }, 4500);
+            }, 800);
+        }
+        
+        function checkout() {
+            hideCart();
+            
+            setTimeout(() => {
+                const success = document.createElement('div');
+                success.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.75);display:flex;align-items:center;justify-content:center';
+                success.innerHTML = `
+                    <div class="bg-white max-w-md w-full rounded-3xl p-8 text-center">
+                        <div class="mx-auto w-20 h-20 bg-emerald-100 flex items-center justify-center rounded-full mb-6">
+                            <i class="fa-solid fa-check-circle fa-3x text-emerald-500"></i>
+                        </div>
+                        
+                        <div class="font-bold text-3xl">Thank you!</div>
+                        <div class="text-emerald-600 mt-1 font-semibold">Your order has been placed.</div>
+                        
+                        <div class="my-7 text-sm text-slate-600 leading-relaxed">You will receive an email confirmation shortly.<br>
+                        Our team will contact you to confirm final details and shipping.</div>
+                        
+                        <button onclick="this.closest('.bg-white').parentElement.remove()" class="mt-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 transition-colors text-white font-bold rounded-3xl w-full">Back to homepage</button>
+                    </div>
+                `;
+                document.body.appendChild(success);
+                
+                // Reset cart
+                cart = [];
+            }, 450);
+        }
+        
+        function updateActiveFilter() {
+            // Set initial active filter
+            document.getElementById('filter-all').classList.add('active');
+        }
+        
+        // Keyboard support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape") {
+                const modals = document.querySelectorAll('.fixed');
+                if (modals.length) {
+                    modals[modals.length - 1].remove();
+                }
+            }
+        });
+        
+        // Initialize
+        function init() {
+            initializeTailwind();
+            updateActiveFilter();
+            
+            // Random tip in console for developer
+            console.log('%c[LithoGlow] 3D-printed lithophane sales page initialized successfully.', 'color:#64748b');
+        }
+        
+        window.onload = init;
+    </script>
+</body>
+</html>
